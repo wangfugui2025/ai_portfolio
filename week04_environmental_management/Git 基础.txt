@@ -1,0 +1,24 @@
+# 1. 进入项目文件夹
+cd xxx
+# 2. 初始化仓库（仅首次）
+git init
+# 3. 创建并编辑 .gitignore，配置要忽略的文件
+# 4. 添加所有文件
+git add .
+# 5. 提交本地版本
+git commit -m "初始化项目"
+# 6. 关联GitHub远程地址
+git remote add origin xxx.git
+# 7. 推送到远程
+git push -u origin main
+
+.gitignore格式
+# 忽略单个文件
+secret.txt
+
+# 忽略整个文件夹
+node_modules/
+.vscode/
+
+# 忽略所有后缀 .log 的文件
+*.log
