@@ -1,4 +1,4 @@
-# Python
+# Python 缓存
 __pycache__/
 *.py[cod]
 *.so
@@ -12,8 +12,12 @@ venv/
 env/
 .venv/
 
-# IDE
-.vscode/
+# IDE：忽略vscode个人缓存，保留共享配置
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
 .idea/
 
 # 数据集（太大）
@@ -31,9 +35,16 @@ checkpoints/
 .DS_Store
 Thumbs.db
 
-# Jupyter
+# Jupyter（只忽略缓存，保留ipynb代码文件）
 .ipynb_checkpoints/
-*.ipynb
 
-# 环境
+# 环境密钥
 .env
+
+# 日志文件
+*.log
+logs/
+
+# 临时输出文件
+tmp/
+temp/
