@@ -9,9 +9,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import numpy as np
 from vision_toolkit import (
     timer,
-    normalize, add_noise, flip, to_grayscale,
+    normalize,
+    add_noise,
+    flip,
+    to_grayscale,
     PreprocessPipeline,
-    find_images, image_generator,
+    find_images,
+    image_generator,
     ImageSizeError,
 )
 
@@ -34,7 +38,9 @@ print("\n3. Pipeline 测试")
 pipeline = PreprocessPipeline(normalize, add_noise)
 result = pipeline.run(img, noise_intensity=25)
 print(f"   {pipeline}")
-print(f"   输入: {img.shape} dtype={img.dtype} → 输出: dtype={result.dtype} max={result.max():.3f}")
+print(
+    f"   输入: {img.shape} dtype={img.dtype} → 输出: dtype={result.dtype} max={result.max():.3f}"
+)
 
 # ----- 测试 4：异常 -----
 print("\n4. 异常测试")

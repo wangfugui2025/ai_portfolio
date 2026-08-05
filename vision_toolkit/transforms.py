@@ -13,9 +13,7 @@ def to_grayscale(img: np.ndarray) -> np.ndarray:
     """RGB → 灰度（Y = 0.299R + 0.587G + 0.114B）"""
     if img.ndim != 3:
         raise ImageTypeError(f"需要 3 通道图片，收到 ndim={img.ndim}")
-    gray = (img[:, :, 0] * 0.299 +
-            img[:, :, 1] * 0.587 +
-            img[:, :, 2] * 0.114)
+    gray = img[:, :, 0] * 0.299 + img[:, :, 1] * 0.587 + img[:, :, 2] * 0.114
     return gray.astype(np.uint8)
 
 

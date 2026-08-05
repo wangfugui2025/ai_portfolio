@@ -24,8 +24,7 @@ def image_generator(folder_path: str, extensions=(".jpg", ".png", ".bmp")):
     for file_path in folder.iterdir():
         if file_path.suffix.lower() in extensions:
             img = cv2.imread(str(file_path))  # 读图
-            yield img, file_path.name         # 暂停，返回 (图片, 文件名)
-
+            yield img, file_path.name  # 暂停，返回 (图片, 文件名)
 
 
 # ============ 测试 ============
@@ -45,5 +44,6 @@ if __name__ == "__main__":
 
     # 清理
     import shutil
+
     shutil.rmtree("test_images")
     print("\n✅ 测试完成")

@@ -7,17 +7,21 @@ from datetime import datetime
 from typing import Optional
 import numpy as np
 
+
 # ============================================================
 # 1. 自定义异常（每种错误都有名字，出问题一眼就知道是哪类）
 # ============================================================
 class ImageProcessError(Exception):
     """图片处理基类异常"""
 
+
 class ImageReadError(ImageProcessError):
     """图片读取失败（文件损坏 / 格式不支持 / 不存在）"""
 
+
 class ImageSizeError(ImageProcessError):
     """图片尺寸异常（太小 / 分辨率不对）"""
+
 
 class ImageTypeError(ImageProcessError):
     """图片类型异常（不是 numpy 数组 / dtype 不对）"""
@@ -117,9 +121,9 @@ def safe_preprocess(img: np.ndarray) -> Optional[np.ndarray]:
 
         # 步骤2：转灰度（会触发异常的分支）
         if img.ndim == 3:
-            gray = (img[:, :, 0] * 0.299 +
-                    img[:, :, 1] * 0.587 +
-                    img[:, :, 2] * 0.114).astype(np.uint8)
+            gray = (
+                img[:, :, 0] * 0.299 + img[:, :, 1] * 0.587 + img[:, :, 2] * 0.114
+            ).astype(np.uint8)
         else:
             gray = img
 
@@ -170,20 +174,24 @@ def batch_process(folder: str, output_report: str = "batch_report.json") -> dict
 
             processed = safe_preprocess(img)
             if processed is None:
-                results["errors"].append({
-                    "file": f.name,
-                    "error": "预处理失败",
-                })
+                results["errors"].append(
+                    {
+                        "file": f.name,
+                        "error": "预处理失败",
+                    }
+                )
                 continue
 
             results["ok"].append(f.name)
 
         except Exception as e:
             # 最后的兜底：任何没预料到的错误
-            results["errors"].append({
-                "file": f.name,
-                "error": str(e),
-            })
+            results["errors"].append(
+                {
+                    "file": f.name,
+                    "error": str(e),
+                }
+            )
             traceback.print_exc()
 
     # 写报告
@@ -199,8 +207,10 @@ def batch_process(folder: str, output_report: str = "batch_report.json") -> dict
     with open(output_report, "w", encoding="utf-8") as fp:
         json.dump(report, fp, indent=2, ensure_ascii=False)
 
-    print(f"\n批次完成: OK={report['ok_count']} "
-          f"跳过={report['skipped_count']} 错误={report['error_count']}")
+    print(
+        f"\n批次完成: OK={report['ok_count']} "
+        f"跳过={report['skipped_count']} 错误={report['error_count']}"
+    )
     print(f"报告: {output_report}")
     return report
 
@@ -226,6 +236,7 @@ if __name__ == "__main__":
 
     # 清理
     import shutil
+
     (test_dir / "broken.jpg").unlink()
     for f in test_dir.iterdir():
         f.unlink()

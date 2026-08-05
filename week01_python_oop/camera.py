@@ -21,6 +21,7 @@ import functools
 # ============ 装饰器 ============
 def timer(func):
     """打印函数执行时间"""
+
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         start_time = time.perf_counter()
@@ -29,6 +30,7 @@ def timer(func):
         run_time = end_time - start_time
         print(f"[timer] {func.__name__} 耗时: {run_time:.4f}s")
         return result
+
     return wrapper
 
 
@@ -64,6 +66,7 @@ class Camera:
         self._connected = True
         print(f"[{self.brand}] 相机已连接 @ {self.ip}")
         return True
+
     @timer
     def capture(self) -> Optional[np.ndarray]:
         """拍照，返回一张模拟图片"""

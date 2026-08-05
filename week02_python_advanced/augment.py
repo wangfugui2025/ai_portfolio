@@ -1,11 +1,12 @@
 import numpy as np
 
-def flip_horizontal(img:np.ndarray) -> np.ndarray:
+
+def flip_horizontal(img: np.ndarray) -> np.ndarray:
     """水平翻转图片"""
     return np.fliplr(img)
-    
 
-def add_noise(img:np.ndarray, intensity:int=30)->np.ndarray:
+
+def add_noise(img: np.ndarray, intensity: int = 30) -> np.ndarray:
     """给图片加随机噪声"""
     noise = np.random.randint(-intensity, intensity, img.shape, dtype=np.int16)
     # int16 是为了防止 uint8 溢出（比如 250 + 30 会从 255 绕回 24）
@@ -14,7 +15,11 @@ def add_noise(img:np.ndarray, intensity:int=30)->np.ndarray:
     return np.clip(noisy, 0, 255).astype(np.uint8)
 
 
-def augment_image(img:np.ndarray,*transforms,**params) -> np.ndarray:#transforms 的值为 (flip_horizontal, add_noise) —— 元组params 的值为 {'noise_intensity': 40} —— 字典
+def augment_image(
+    img: np.ndarray, *transforms, **params
+) -> (
+    np.ndarray
+):  # transforms 的值为 (flip_horizontal, add_noise) —— 元组params 的值为 {'noise_intensity': 40} —— 字典
     """
     对图片应用一系列变换。
 
@@ -25,11 +30,12 @@ def augment_image(img:np.ndarray,*transforms,**params) -> np.ndarray:#transforms
         img = augment_image(img, flip_horizontal, rotate, angle=45, seed=42)
     """
     for transform in transforms:
-        if transform == add_noise and 'noise_intensity' in params:
-            img = transform(img, intensity=params['noise_intensity'])
+        if transform == add_noise and "noise_intensity" in params:
+            img = transform(img, intensity=params["noise_intensity"])
         else:
             img = transform(img)
     return img
+
 
 # ============ 测试 ============
 if __name__ == "__main__":

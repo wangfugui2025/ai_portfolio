@@ -32,7 +32,6 @@ if __name__ == "__main__":
         "line": "3号产线",
         "product": "锂电池极片",
         "batch": "B20240722-03",
-
         # ---- 检测配置 ----
         "config": {
             "algorithm": "YOLOv8 + OpenCV后处理",
@@ -40,7 +39,6 @@ if __name__ == "__main__":
             "threshold": 0.65,
             "roi": {"x1": 120, "y1": 80, "x2": 2320, "y2": 1960},
         },
-
         # ---- 检测结果 ----
         "summary": {
             "total_images": 1500,
@@ -48,14 +46,13 @@ if __name__ == "__main__":
             "ng_count": 17,
             "pass_rate": 98.87,
         },
-
         # ---- 每条缺陷的详细信息 ----
         "defects": [
             {
                 "id": 1,
                 "image": "img_0234.jpg",
-                "type": "划痕",          # 工业上常见的缺陷类型
-                "severity": "minor",     # minor / major / critical
+                "type": "划痕",  # 工业上常见的缺陷类型
+                "severity": "minor",  # minor / major / critical
                 "bbox": [845, 312, 920, 368],
                 "area_pixels": 4200,
                 "confidence": 0.94,
@@ -92,12 +89,16 @@ if __name__ == "__main__":
     # ---- 读回验证 ----
     loaded = load_report(str(output_file))
     s = loaded["summary"]
-    print(f"批次 {loaded['batch']}: 共 {s['total_images']} 张, "
-          f"NG {s['ng_count']} 张, 通过率 {s['pass_rate']:.2f}%")
+    print(
+        f"批次 {loaded['batch']}: 共 {s['total_images']} 张, "
+        f"NG {s['ng_count']} 张, 通过率 {s['pass_rate']:.2f}%"
+    )
     print(f"缺陷明细共 {len(loaded['defects'])} 条：")
     for d in loaded["defects"]:
-        print(f"  #{d['id']} {d['image']} | {d['type']} | "
-              f"bbox={d['bbox']} | conf={d['confidence']:.2f}")
+        print(
+            f"  #{d['id']} {d['image']} | {d['type']} | "
+            f"bbox={d['bbox']} | conf={d['confidence']:.2f}"
+        )
 
     # ---- 清理 ----
     output_file.unlink()

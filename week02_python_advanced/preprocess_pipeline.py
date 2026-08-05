@@ -27,6 +27,7 @@ def timer(func):
         end = time.perf_counter()
         print(f"  [timer] {func.__name__} 耗时: {end - start:.4f}s")
         return result
+
     return wrapper
 
 
@@ -53,16 +54,14 @@ def normalize(img: np.ndarray) -> np.ndarray:
 def denormalize(img: np.ndarray) -> np.ndarray:
     """归一化转回 uint8 [0, 255]"""
     if img.dtype != np.uint8:
-        return np.clip(img * 255.0, 0, 255).astype(np.uint8)#原始像素值=归一化值×255
+        return np.clip(img * 255.0, 0, 255).astype(np.uint8)  # 原始像素值=归一化值×255
     return img
 
 
 def to_grayscale(img: np.ndarray) -> np.ndarray:
     """转灰度图"""
     # Y = 0.299R + 0.587G + 0.114B
-    gray = (img[:, :, 0] * 0.299 +
-            img[:, :, 1] * 0.587 +
-            img[:, :, 2] * 0.114)
+    gray = img[:, :, 0] * 0.299 + img[:, :, 1] * 0.587 + img[:, :, 2] * 0.114
     return gray.astype(np.uint8)
 
 
@@ -107,15 +106,16 @@ class PreprocessPipeline:
         """
         for step in self.steps:
             # 如果步骤是 add_noise 且传了 noise_intensity
-            if step == add_noise and 'noise_intensity' in params:
-                img = step(img, intensity=params['noise_intensity'])
+            if step == add_noise and "noise_intensity" in params:
+                img = step(img, intensity=params["noise_intensity"])
             else:
                 img = step(img)
         return img
 
     @timer
-    def batch(self, folder: str, extensions=(".jpg", ".png", ".bmp"), **params) \
-            -> List[Tuple[str, np.ndarray]]:
+    def batch(
+        self, folder: str, extensions=(".jpg", ".png", ".bmp"), **params
+    ) -> List[Tuple[str, np.ndarray]]:
         """
         批量处理整个文件夹的图片。
         返回 [(文件名, 处理后图片), ...]
@@ -140,8 +140,9 @@ class PreprocessPipeline:
 # ============================================================
 # 4. 生成器：逐张读取图片（第4天）
 # ============================================================
-def image_generator(folder: str, extensions=(".jpg", ".png", ".bmp")) \
-        -> Generator[Tuple[str, np.ndarray], None, None]:
+def image_generator(
+    folder: str, extensions=(".jpg", ".png", ".bmp")
+) -> Generator[Tuple[str, np.ndarray], None, None]:
     """
     生成器：每次 yield 一张图片，不占内存。
     """
@@ -166,8 +167,8 @@ if __name__ == "__main__":
 
     # ----- 用 *args 构建 pipeline -----
     pipeline = PreprocessPipeline(
-        normalize,    # 步骤1：归一化
-        add_noise,    # 步骤2：加噪（参数通过 **kwargs 传入）
+        normalize,  # 步骤1：归一化
+        add_noise,  # 步骤2：加噪（参数通过 **kwargs 传入）
     )
     print(f"Pipeline: {pipeline}\n")
 
@@ -182,9 +183,12 @@ if __name__ == "__main__":
     print("生成器 + 管线批量处理：")
     for name, img in image_generator(str(test_folder)):
         processed = pipeline.run(img, noise_intensity=25)
-        print(f"  {name}: {img.shape} → {processed.shape} (dtype={str(processed.dtype)[:6]})")
+        print(
+            f"  {name}: {img.shape} → {processed.shape} (dtype={str(processed.dtype)[:6]})"
+        )
 
     # ----- 清理 -----
     import shutil
+
     shutil.rmtree(test_folder)
     print("\n✅ Pipeline 测试完成")
